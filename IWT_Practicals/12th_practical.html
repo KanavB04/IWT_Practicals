@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile — Advanced CSS Selectors, Specificity & Inheritance</title>
+  <style>
+    :root {
+      --navy-900: MidnightBlue;
+      --blue-800: Navy;
+      --blue-600: RoyalBlue;
+      --amber-500: Orange;
+      --emerald-700: DarkGreen;
+      --slate-900: DarkSlateGray;
+      --slate-600: SlateGray;
+      --slate-200: LightGrey;
+      --slate-100: GhostWhite;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--slate-900);
+      line-height: 1.55;
+      background-color: var(--slate-100);
+      padding: 1.25rem;
+    }
+
+    :is(h1, h2, h3) {
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    :where(ul, ol) {
+      margin-left: 1.4rem;
+      margin-bottom: 0.65rem;
+    }
+
+    p {
+      margin-bottom: 0.55rem;
+    }
+
+    code {
+      font-family: 'Consolas', 'Courier New', monospace;
+      background-color: LightGrey;
+      color: SaddleBrown;
+      border: 1px solid Silver;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid Silver;
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+
+    th {
+      background-color: var(--blue-800);
+      color: White;
+      font-size: 0.84rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: WhiteSmoke;
+    }
+
+    tbody tr:hover:not(.locked-row) {
+      background-color: AliceBlue;
+    }
+
+    #profile-wrapper {
+      max-width: 1020px;
+      margin: 0 auto;
+      background-color: White;
+      border: 1px solid Silver;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    #student-banner {
+      background: linear-gradient(125deg, MidnightBlue 0%, Navy 70%, RoyalBlue 100%);
+      color: White;
+      padding: 1.65rem 2rem;
+      border-bottom: 5px solid var(--amber-500);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 1.5rem;
+    }
+
+    #student-banner > div:first-child {
+      flex: 1;
+    }
+
+    #quick-nav {
+      background-color: MidnightBlue;
+      padding: 0.65rem 2rem;
+      display: flex;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid SlateGray;
+    }
+
+    #priority-status {
+      background-color: HoneyDew;
+      color: DarkGreen;
+      border-left: 5px solid Green;
+    }
+
+    .profile-section {
+      padding: 1.3rem 2rem;
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .avatar-ring {
+      width: 74px;
+      height: 74px;
+      flex-shrink: 0;
+      margin-left: auto;
+      border-radius: 50%;
+      background: linear-gradient(135deg, Orange, Gold);
+      color: MidnightBlue;
+      font-size: 1.65rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid White;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: Lavender;
+      color: var(--blue-800);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      margin: 0 0.35rem 0.35rem 0;
+    }
+
+    .status-banner {
+      background-color: MistyRose;
+      color: DarkRed;
+      border-left: 5px solid Red;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      font-size: 0.93rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .info-box {
+      background-color: WhiteSmoke;
+      border: 1px solid Silver;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+    }
+
+    .info-box:has(input[readonly]) {
+      border-left: 4px solid var(--blue-600);
+    }
+
+    a[target="_blank"] {
+      color: var(--blue-600);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    a[target="_blank"]::after {
+      content: " ↗";
+      font-size: 0.85em;
+    }
+
+    a[href^="mailto:"] {
+      color: var(--emerald-700);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--emerald-700);
+    }
+
+    a[href$=".pdf"]::before {
+      content: "[PDF] ";
+      color: Red;
+      font-weight: 800;
+      font-size: 0.8em;
+    }
+
+    span[data-grade="A+"] {
+      background-color: MediumSeaGreen;
+      color: White;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    span[data-grade="A"] {
+      background-color: var(--blue-600);
+      color: White;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    span[data-tags] {
+      border-bottom: 2px solid MidnightBlue;
+      padding-bottom: 1px;
+    }
+
+    span[data-tags~="core"] {
+      font-weight: 600;
+    }
+
+    input[readonly] {
+      background-color: LightGrey;
+      border: 1px solid Silver;
+      color: DarkSlateGray;
+      padding: 0.35rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+      width: 100%;
+      margin-top: 0.25rem;
+    }
+
+    #student-banner p {
+      color: LightGrey;
+      font-size: 0.95rem;
+      margin-top: 0.25rem;
+      margin-bottom: 0;
+    }
+
+    #quick-nav a {
+      color: WhiteSmoke;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    #quick-nav a:hover {
+      color: Orange;
+    }
+
+    .profile-section > h2 {
+      font-size: 1.15rem;
+      color: MidnightBlue;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-bottom: 2px solid Silver;
+      padding-bottom: 0.35rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .profile-section > h2::before {
+      content: "▪ ";
+      color: var(--blue-600);
+    }
+
+    .profile-section > h2 + p {
+      font-style: italic;
+      color: var(--slate-600);
+      font-size: 0.93rem;
+    }
+
+    .cert-heading ~ li {
+      list-style-type: square;
+      margin-bottom: 0.3rem;
+    }
+
+    .badge.highlight {
+      background-color: LightYellow;
+      color: DarkGoldenRod;
+      border: 1px solid Orange;
+    }
+
+    .inheritance-demo {
+      color: BlueViolet;
+      border: 2px solid BlueViolet;
+      padding: 0.85rem 1rem;
+      border-radius: 6px;
+      background-color: LavenderBlush;
+    }
+
+    .force-border-inherit {
+      border: inherit;
+      padding: 0.55rem 0.75rem;
+      margin-top: 0.45rem;
+      background-color: White;
+      border-radius: 4px;
+    }
+
+    .reset-color-initial {
+      color: initial;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      margin-bottom: 0;
+    }
+
+    #profile-footer {
+      background-color: MidnightBlue;
+      color: LightGrey;
+      text-align: center;
+      padding: 0.9rem 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    @media print {
+      body { background: White; padding: 0; }
+      #quick-nav { display: none; }
+      #profile-wrapper { box-shadow: none; border: none; }
+      .profile-section { padding: 0.95rem 1.25rem; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="profile-wrapper">
+    <!-- Student Header Section -->
+    <header id="student-banner">
+      <div>
+        <h1 style="font-size: 1.85rem; letter-spacing: 1px;">KANAV BATRA</h1>
+        <p>Bachelor of Engineering in Computer Science & Engineering (BE-CSE) | Semester 3 | Section G3 (Group G12)</p>
+        <p>Chitkara University, Punjab | Day Scholar Commuter (Student Transit Bus)</p>
+      </div>
+      <div class="avatar-ring" title="Student Initials">KB</div>
+    </header>
+
+    <!-- Jump Navigation Menu -->
+    <nav id="quick-nav">
+      <a href="#identity">1. Identity &amp; Attributes</a>
+      <a href="#academics">2. Coursework &amp; Grades</a>
+      <a href="#skills">3. Skills &amp; Combined Selectors</a>
+      <a href="#specificity-lab">4. Specificity &amp; Inheritance</a>
+      <a href="#cascade-rules">5. Cascade &amp; Best Practices</a>
+    </nav>
+
+    <!-- Section 1: Academic Identity -->
+    <section id="identity" class="profile-section">
+      <h2>1. Academic Identity &amp; Attribute Selectors</h2>
+      <p>Demonstrating Element, Class, relational :has(), and Attribute Selectors ([readonly], [href^="mailto:"], [target="_blank"], [href$=".pdf"]).</p>
+      
+      <div class="grid-two">
+        <div class="info-box">
+          <label for="roll-no"><strong>University Registration ID (<code>input[readonly]</code>):</strong></label>
+          <input id="roll-no" type="text" value="2610990496 — BE-CSE (2026–2030)" readonly>
+          <p style="margin-top: 0.5rem; margin-bottom: 0;"><strong>Date of Birth:</strong> July 9, 2008 | <strong>Status:</strong> Active Full-Time</p>
+        </div>
+
+        <div class="info-box">
+          <p><strong>Official Email (<code>a[href^="mailto:"]</code>):</strong><br>
+            <a href="mailto:kanav0496.becse26@chitkara.edu.in">kanav0496.becse26@chitkara.edu.in</a>
+          </p>
+          <p style="margin-bottom: 0; margin-top: 0.5rem;"><strong>Links (<code>[target="_blank"]</code> &amp; <code>[href$=".pdf"]</code>):</strong><br>
+            <a href="https://github.com" target="_blank">GitHub Profile</a> &nbsp;|&nbsp;
+            <a href="syllabus.pdf">Semester Syllabus</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <br>
+
+    <!-- Section 2: Coursework Table -->
+    <section id="academics" class="profile-section">
+      <h2>2. Semester Coursework &amp; Evaluation</h2>
+      <p>Demonstrating presence attribute selector <code>span[data-tags]</code>, token-matching <code>[data-tags~="core"]</code>, exact match <code>[data-grade="A+"]</code>, and <code>tr:nth-child(even)</code>.</p>
+      
+      <table>
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Subject Title</th>
+            <th>Key Technical Topics</th>
+            <th>Grade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>CS101</strong></td>
+            <td><span data-tags="core programming">Programming in C &amp; Problem Solving</span></td>
+            <td>Nested Loops, Pointers, Arrays, Pattern Logic, Dynamic Memory</td>
+            <td><span data-grade="A+">A+</span></td>
+          </tr>
+          <tr>
+            <td><strong>CS102</strong></td>
+            <td><span data-tags="core web">Web Technologies &amp; UI/UX Design</span></td>
+            <td>HTML5 Semantics, CSS Selectors, Specificity, Cascade &amp; Wireframing</td>
+            <td><span data-grade="A+">A+</span></td>
+          </tr>
+          <tr>
+            <td><strong>MA101</strong></td>
+            <td><span data-tags="core math">Engineering Mathematics &amp; Linear Algebra</span></td>
+            <td>Matrix Rank, Eigenvalues, Characteristic Equations, Cayley-Hamilton</td>
+            <td><span data-grade="A+">A+</
