@@ -1,0 +1,4 @@
+Aim: Create a basic HTML5 webpage for a personal profile demonstrating the HTML5 document structure, headings, paragraphs, text formatting, comments, and hyperlinks.
+Objective:
+To design and develop a personal profile webpage using HTML5 that displays personal information, academic details, profile photograph, educational background, future goals, hobbies, and professional links.
+The objective is to understand and implement basic HTML elements such as headings, paragraphs, ordered and unordered lists, tables, images, hyperlinks, and text formatting to create a well-structured and user-friendly personal portfolio webpage.
