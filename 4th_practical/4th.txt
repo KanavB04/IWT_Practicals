@@ -1,0 +1,2 @@
+Aim: Develop a course information webpage using structured lists, tables, and links.
+Objective: Organize academic content using ordered, unordered, and nested lists, data tables, hyperlinks, and navigation links.
