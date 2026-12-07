@@ -1,0 +1,4 @@
+Aim:Build a department webpage using semantic HTML5 elements such as <header>, <nav>, <section>, <article>, <aside>, and <footer>
+Objective:
+To design and develop a departmental webpage for the Computer Science & Engineering Department of Chitkara University using HTML5.
+The objective is to understand and implement HTML elements such as headings, paragraphs, tables, hyperlinks, horizontal lines, text formatting, and anchor links to organise and present departmental information, specialisation streams, innovation laboratories, announcements, and contact details in a structured and user-friendly manner.
