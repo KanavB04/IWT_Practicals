@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Accessible Student Portal - Chitkara University</title>
+</head>
+<body bgcolor="whitesmoke" text="black">
+
+    <!-- 1. HEADER SECTION -->
+    <header>
+        <table border="0" width="100%" bgcolor="navy" cellspacing="0">
+            <tr>
+                <td>
+                    <h1><font color="white">Chitkara University Student Portal</font></h1>
+                </td>
+                <td align="right">
+                    <font color="white">
+                        Welcome, <b>Kanav Batra</b> (Roll No: 2610990496) | <b>Group G12</b>
+                    </font>
+                </td>
+            </tr>
+        </table>
+    </header>
+
+    <!-- 2. NAVIGATION MENU -->
+    <nav aria-label="Student Portal Navigation">
+        <table border="0" width="100%" bgcolor="lightgrey" cellspacing="0">
+            <tr>
+                <td align="center">
+                    <font size="4">
+                        <a href="#announcements"> Announcements</a> | 
+                        <a href="#academic-profile"> Academic Profile</a> | 
+                        <a href="#course-registration"> Course Registration</a> | 
+                        <a href="#feedback"> Helpdesk & Feedback</a>
+                    </font>
+                </td>
+            </tr>
+        </table>
+    </nav>
+
+    <br>
+
+    <!-- 3. MAIN CONTAINER -->
+    <main>
+        <table border="0" width="90%" align="center" cellspacing="0">
+            <tr>
+                <td>
+
+                    <!-- SECTION 1: ANNOUNCEMENTS -->
+                    <section id="announcements" aria-labelledby="announcements-heading">
+                        <fieldset>
+                            <legend id="announcements-heading"><font size="4" color="navy"><b> University Announcements</b></font></legend>
+                            <br>
+                            <table border="0" width="100%" cellspacing="0">
+                                <tr bgcolor="lightyellow">
+                                    <td>
+                                        <font size="3" color="red">
+                                            <strong> IMPORTANT DEADLINE:</strong> Introduction to Web Technologies practical lab files must be compiled and submitted before the deadline on <b>Thursday, 15 October 2026</b>.
+                                        </font>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <font size="3">
+                                            <b>CAT-1 Seating Arrangements:</b> The revised seating arrangements for first-year CSE exams are now available on the campus notice board.
+                                        </font>
+                                    </td>
+                                </tr>
+                            </table>
+                            <br>
+                        </fieldset>
+                    </section>
+
+                    <br><br>
+
+                    <!-- SECTION 2: ACADEMIC PROFILE -->
+                    <section id="academic-profile" aria-labelledby="academic-heading">
+                        <fieldset>
+                            <legend id="academic-heading"><font size="4" color="navy"><b> Academic Profile &amp; Grades</b></font></legend>
+                            <br>
+                            <table border="0" width="100%">
+                                <tr>
+                                    <td><b>Degree Program:</b></td>
+                                    <td>B.E. Computer Science & Engineering</td>
+                                    <td><b>Current CGPA:</b></td>
+                                    <td>9.42 / 10.00</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Current Semester:</b></td>
+                                    <td>Semester 1 (Year 1)</td>
+                                    <td><b>Attendance Rate:</b></td>
+                                    <td><b>88%</b> (Eligible for exams)</td>
+                                </tr>
+                            </table>
+                            
+                            <hr>
+                            <p><b>First Semester Registered Subject Marks:</b></p>
+                            
+                            <table border="1" width="100%" cellspacing="0" bgcolor="white">
+                                <tr bgcolor="steelblue">
+                                    <th scope="col"><font color="white">Subject Code</font></th>
+                                    <th scope="col"><font color="white">Course Title</font></th>
+                                    <th scope="col"><font color="white">Credits</font></th>
+                                    <th scope="col"><font color="white">Internal Grade</font></th>
+                                </tr>
+                                <tr>
+                                    <td align="center">25APS0101</td>
+                                    <td>Introduction to Web Technologies</td>
+                                    <td align="center">4</td>
+                                    <td align="center"><b><font color="green">A+</font></b></td>
+                                </tr>
+                                <tr>
+                                    <td align="center">25APS0102</td>
+                                    <td>Linear Algebra and Calculus</td>
+                                    <td align="center">4</td>
+                                    <td align="center"><b><font color="green">A</font></b></td>
+                                </tr>
+                                <tr>
+                                    <td align="center">25APS0103</td>
+                                    <td>University Physics & Digital Mechanics</td>
+                                    <td align="center">3</td>
+                                    <td align="center"><b><font color="orange">B+</font></b></td>
+                                </tr>
+                            </table>
+                            <br>
+                        </fieldset>
+                    </section>
+
+                    <br><br>
+
+                    <!-- SECTION 3: COURSE REGISTRATION FORM -->
+                    <section id="course-registration" aria-labelledby="registration-heading">
+                        <fieldset>
+                            <legend id="registration-heading"><font size="4" color="navy"><b> Elective Course Registration</b></font></legend>
+                            <br>
+                            <p>Select your target specialized industry tracks for the upcoming term:</p>
+                            
+                            <form>
+                                <table border="0" width="100%" cellspacing="0">
+                                    <tr>
+                                        <td width="30%">
+                                            <label for="selected_track"><b>Choose Specialisation:</b></label>
+                                        </td>
+                                        <td>
+                                            <select id="selected_track" name="selected_track" aria-required="true">
+                                                <option value="">--Select Track--</option>
+                                                <option value="webdev">Full-Stack Web Development</option>
+                                                <option value="aiml">Artificial Intelligence & Machine Learning</option>
+                                                <option value="cloud">Cloud Computing & Systems</option>
+                                                <option value="cyber">Cyber Security & Forensics</option>
+                                            </select>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td valign="top"><b>Confirm Your Year:</b></td>
+                                        <td>
+                                            <input type="radio" id="yr1" name="yr_select" value="1" checked>
+                                            <label for="yr1">1st Year Student</label><br>
+                                            <input type="radio" id="yr2" name="yr_select" value="2">
+                                            <label for="yr2">2nd Year Student</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Elective Acknowledgement:</b></td>
+                                        <td>
+                                            <input type="checkbox" id="elective_agree" name="elect_agree" value="yes">
+                                            <label for="elective_agree">I understand registration depends on seat vacancy.</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td></td>
+                                        <td>
+                                            <button type="submit" aria-label="Submit Elective Selection"><b>Submit Selection</b></button>
+                                            <button type="reset" aria-label="Clear Elective Selections"><b>Clear Selections</b></button>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </form>
+                            <br>
+                        </fieldset>
+                    </section>
+</body>
+</html>
